@@ -18,4 +18,32 @@ def cart_add(request):
         
         product = get_object_or_404(Product, id=product_id)
         cart.add(product = product, product_qty=product_quantity)
-    return JsonResponse({"Message": "Add to cart button Clicked"}) 
+        cart_quantity = cart.__len__()
+    return  JsonResponse({'qty': cart_quantity})
+
+def cart_overview(request):
+    cart = Cart(request)
+    return render(request, 'cart/cart-overview.html', {'cart': cart})
+
+def cart_delete(request):
+    cart = Cart(request)
+    
+    if request.method == "POST":
+        product_id = request.POST.get('product_id')
+        
+        cart.delete(product_id=product_id)
+        
+        cart_quantity = cart.__len__()
+        cart_total = cart.get_total_price()
+        return JsonResponse({"qty": cart_quantity, 'total': cart_total})
+    
+def cart_update(request):
+    cart = Cart(request)
+    
+    if request.method == "POST":
+        product_id = request.POST.get('product_id')
+        product_qty = request.POST.get("product_quantity")
+        
+        cart.update(product_id=product_id, qty=product_qty)
+        
+        return JsonResponse({"Message": "Product updated"})
