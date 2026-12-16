@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
+from django.urls import reverse
 
 # Create your models here.
 class Product(models.Model):
@@ -25,3 +26,7 @@ class Product(models.Model):
             self.slug = slug
             
         super().save(*args, **kwargs)
+        
+    def get_absolute_url(self):
+        return reverse("detail", args={self.slug})
+    
