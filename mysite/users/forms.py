@@ -1,5 +1,7 @@
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
+from django import forms
+from django.contrib.auth.decorators import login_required
 
 class CreateUserForm(UserCreationForm):
     class Meta:
@@ -14,3 +16,12 @@ class CreateUserForm(UserCreationForm):
                 'class':'w-full px-3 py-2 border border-gray-300 rounded'
             })
             
+class LoginForm(AuthenticationForm):
+    username = forms.CharField(widget=forms.TextInput())
+    password = forms.CharField(widget=forms.PasswordInput())
+    
+class UserUpdateForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['username', 'email']
+    

@@ -144,3 +144,5 @@ DEFAULT_FROM_EMAIL = "kimjonguskabaap@gmail.com"
 
 MEDIA_ROOT = BASE_DIR / 'media'
 MEDIA_URL = '/media/'
+
+LOGIN_URL = 'login'

@@ -1,13 +1,14 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from .forms import CreateUserForm
+from .forms import CreateUserForm, LoginForm, UserUpdateForm
 from django.template.loader import render_to_string
 from django.contrib.sites.shortcuts import get_current_site
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.utils.encoding import force_bytes, force_str
 from .token import account_activation_token
-
 from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 # Create your views here.
 def register(request):
     form = CreateUserForm()
@@ -54,7 +55,39 @@ def email_verification_success(request):
 def email_verification_unsuccess(request):
     return render(request, 'users/email-verification-unsuccess.html')
 
-def login(request):
-    return render(request, 'users/login.html')
+def user_login(request):
+    form = LoginForm()
     
+    if request.method == "POST":
+        form = LoginForm(request, data=request.POST)
+        
+        if form.is_valid():
+            username = request.POST.get("username")
+            password = request.POST.get("password")
+            
+            user = authenticate(request, username=username, password=password)
 
+            if user is not None:
+                login(request, user)
+                return redirect('index')
+            
+            
+    return render(request, 'users/login.html', {'form': form})
+    
+def user_logout(request):
+    logout(request)
+    
+    return redirect('index')
+
+@login_required
+def profile(request):
+    if request.method == 'POST':
+        user_form = UserUpdateForm(request.POST, instance=request.user)
+        
+        if user_form.is_valid():
+            user_form.save()
+            return redirect('index')
+        
+    user_form = UserUpdateForm(instance=request.user)
+    
+    return render(request, 'users/profile.html', {'user_form': user_form})
