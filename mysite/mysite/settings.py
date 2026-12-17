@@ -30,6 +30,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "users",
     "myapp",
     "cart",
     "mathfilters",
@@ -125,9 +126,21 @@ STATIC_URL = "static/"
 
 MAILERS = {
     "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp" + ".gmail.com",
+            "port": 465,
+            "use_ssl": True,
+            "username": "kimjonguskabaap@gmail.com",
+            "password": "wdnx grjp xwau agny",
+            "timeout": 10,
+        },
+    }
 }
+
+
+DEFAULT_FROM_EMAIL = "kimjonguskabaap@gmail.com"
+
 
 MEDIA_ROOT = BASE_DIR / 'media'
 MEDIA_URL = '/media/'
